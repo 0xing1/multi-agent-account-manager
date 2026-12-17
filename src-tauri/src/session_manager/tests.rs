@@ -2382,6 +2382,15 @@
       &HashSet::new(),
     ));
 
+    locked.desktop_extra_webviews.push((key.clone(), 0.0, 0.0, 400.0, 400.0));
+    assert!(SessionManager::is_warm_entry_protected(
+      &locked,
+      &key,
+      None,
+      &HashSet::new(),
+    ));
+    locked.desktop_extra_webviews.clear();
+
     let held = member_lock.lock().await;
     assert!(SessionManager::is_warm_entry_protected(
       &locked,

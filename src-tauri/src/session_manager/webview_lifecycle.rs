@@ -2358,6 +2358,7 @@ impl SessionManager {
   ) -> bool {
     Some(key) == protect
       || locked.active_slot.as_ref().map(|slot| &slot.account_key) == Some(key)
+      || locked.desktop_extra_webviews.iter().any(|(extra_key, ..)| extra_key == key)
       || locked.in_flight_group_members.get(key).copied().unwrap_or(0) > 0
       || needs_auth_members.contains(key)
       || locked
